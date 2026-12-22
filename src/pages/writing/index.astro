@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, withBase } from '../../lib/site';
+
+const writing = (await getCollection('writing')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+function writingHref(entry: (typeof writing)[number]) {
+  return entry.data.externalUrl ?? withBase(`/writing/${entry.id}`);
+}
+---
+
+<Base
+  title="Writing · Tobe Madu"
+  description="Research, notes, and essays by Tobe Madu."
+  path="/writing"
+>
+  <div class="wrap">
+    <header class="page-title">
+      <p class="kicker">Writing</p>
+      <h1>Research, notes, and essays</h1>
+      <p>Selected research and notes.</p>
+    </header>
+    <ul class="writing-list">
+      {
+        writing.map((entry) => (
+          <li>
+            <span class="meta">{entry.data.kind === 'link' ? 'LinkedIn' : formatDate(entry.data.date)}</span>
+            <div>
+              <a href={writingHref(entry)}>{entry.data.title}</a>
+              <p>{entry.data.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

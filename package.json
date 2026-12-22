@@ -1,0 +1,21 @@
+{
+  "name": "tobemadu",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/newsreader": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "astro": "^7.5.2"
+  }
+}

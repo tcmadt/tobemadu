@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { bio, formatDate, site, withBase } from '../lib/site';
+
+const writing = (await getCollection('writing'))
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function writingHref(entry: (typeof writing)[number]) {
+  return entry.data.externalUrl ?? withBase(`/writing/${entry.id}`);
+}
+---
+
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <p class="kicker">{site.location}</p>
+      <h1>{site.name}</h1>
+      <p class="headline">{site.headline}</p>
+      <div class="bio">
+        {bio.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <ul class="links">
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        <li><a href={site.linkedin}>LinkedIn</a></li>
+        <li><a href={site.github}>GitHub</a></li>
+      </ul>
+    </section>
+
+    <section class="section" id="work">
+      <h2>Selected work</h2>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Net Health</h3>
+          <p class="dates">Apr 2020 – Aug 2026</p>
+        </div>
+        <p class="role-title">
+          Team Lead, Data Science — BI &amp; Analytics, Nov 2023 – Aug 2026 · Data Scientist, Apr 2020 – Nov 2023
+        </p>
+        <ul class="metrics">
+          <li>
+            <span class="metric">~$20K → ~$10K/mo</span>
+            <span class="metric-copy">Cut Microsoft analytics spend by moving from pay-as-you-go A-SKU to reserved capacity.</span>
+          </li>
+          <li>
+            <span class="metric">12 core reports</span>
+            <span class="metric-copy">Redesigned reporting into a star-schema Power BI architecture, migrating Sisense and SSRS.</span>
+          </li>
+          <li>
+            <span class="metric">7 months → ~1 month</span>
+            <span class="metric-copy">Used AI-assisted workflows to cut custom report turnaround.</span>
+          </li>
+          <li>
+            <span class="metric">4 teams</span>
+            <span class="metric-copy">Launched self-serve analytics for Analytics, Marketing, Operations, and Sales.</span>
+          </li>
+          <li>
+            <span class="metric">~10 posters · 1 paper</span>
+            <span class="metric-copy">Built a real-world data consulting practice, including conference posters and a peer-reviewed publication.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Tissue Analytics</h3>
+          <p class="dates">Jan 2018 – Apr 2020</p>
+        </div>
+        <p class="role-title">Biomedical Engineer, Data Science &amp; Analytics</p>
+        <ul class="metrics">
+          <li>
+            <span class="metric">5M-row datasets</span>
+            <span class="metric-copy">Prepared real-world wound data for machine learning in Python.</span>
+          </li>
+          <li>
+            <span class="metric">Clinical + commercial</span>
+            <span class="metric-copy">Built clinical value models and commercial analytics demos.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>GlobalData</h3>
+          <p class="dates">Sep 2015 – Jan 2018</p>
+        </div>
+        <p class="role-title">Research Analyst, Medical Devices</p>
+        <ul class="metrics">
+          <li>
+            <span class="metric">5 markets</span>
+            <span class="metric-copy">Built market forecast models across medical-device markets.</span>
+          </li>
+          <li>
+            <span class="metric">50+ interviews</span>
+            <span class="metric-copy">Ran primary-research interviews.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Education &amp; credentials</h3>
+        </div>
+        <ul class="education">
+          <li>M.A.Sc., Mechanical Engineering · University of Toronto</li>
+          <li>B.Sc., Biomedical Engineering · Johns Hopkins University</li>
+          <li>CFA Level III passed (not a charterholder)</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Projects &amp; research</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>
+            <a href={site.researchPaper}>Do Altcoins Outperform Bitcoin?</a>
+          </h3>
+          <p>
+            Empirical historical study of altcoin versus Bitcoin performance. An interactive working paper on how often
+            altcoins beat Bitcoin, and how rarely those wins last.
+          </p>
+        </article>
+        <article class="card">
+          <h3>
+            <a href={withBase('/writing/rethinking-ai-assisted-analytics-workflows')}>
+              Rethinking AI-Assisted Analytics Workflows
+            </a>
+          </h3>
+          <p>
+            Short note on skipping legacy spec handoffs once a model can generate a working first draft directly.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <h2>Writing</h2>
+      <ul class="writing-list">
+        {
+          writing.map((entry) => (
+            <li>
+              <span class="meta">{entry.data.kind === 'link' ? 'LinkedIn' : formatDate(entry.data.date)}</span>
+              <div>
+                <a href={writingHref(entry)}>{entry.data.title}</a>
+                <p>{entry.data.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

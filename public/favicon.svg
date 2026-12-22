@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tobe Madu">
+  <rect width="64" height="64" fill="#FAF9F6"/>
+  <rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#2C4A3E" stroke-width="1.5"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#141413">TM</text>
+</svg>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/site';
+---
+
+<Base title="Page not found · Tobe Madu" description="This page does not exist." path="/404">
+  <div class="wrap">
+    <header class="page-title">
+      <p class="kicker">404</p>
+      <h1>This page is not here.</h1>
+      <p><a href={withBase('/')}>Return home</a></p>
+    </header>
+  </div>
+</Base>
