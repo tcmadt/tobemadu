@@ -8,11 +8,11 @@ const drafts = (await getCollection('writing', ({ data }) => data.draft && !data
   .sort((a, b) => +b.data.date - +a.data.date || (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99) || a.id.localeCompare(b.id));
 ---
 
-<Base title={'First drafts · ' + site.name} description="Essays in progress by Tobé Madu. Pick one and tell me where the argument loses you." path="/writing/drafts/" noindex>
+<Base title={'Drafts · ' + site.name} description="Essays in progress by Tobé Madu. Pick one and tell me where the argument loses you." path="/writing/drafts/" noindex>
   <div class="wrap archive">
     <header class="page-title">
       <p class="kicker">Tobé Madu · <a href={withBase('/writing/')}>All writing</a></p>
-      <h1>First drafts</h1>
+      <h1>Drafts</h1>
       <p class="deck">Where did I lose you?</p>
       <p class="preface">Pick one essay. If a sentence gives you pause, I’d love to know which one and why. There’s an email link at the end of each piece. I’ll keep earlier versions here as my thinking changes.</p>
     </header>
