@@ -1,8 +1,8 @@
 ---
 title: Do Altcoins Outperform Bitcoin?
-description: An interactive working paper on how often altcoins beat Bitcoin, and how rarely those wins last.
+description: Change the holding period and buy date to see how often 279 altcoins beat Bitcoin.
 date: 2026-11-06
 kind: research
+topic: Markets
 externalUrl: https://tcmadt.github.io/coin-history-research/
-featured: true
 ---

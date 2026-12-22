@@ -1,40 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, withBase } from '../../lib/site';
+import WritingList from '../../components/WritingList.astro';
+import { site, topics, withBase } from '../../lib/site';
 
 const writing = (await getCollection('writing')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id),
 );
-
-function writingHref(entry: (typeof writing)[number]) {
-  return entry.data.externalUrl ?? withBase(`/writing/${entry.id}`);
-}
 ---
 
 <Base
-  title="Writing · Tobe Madu"
-  description="Research, notes, and essays by Tobe Madu."
-  path="/writing"
+  title={'Writing · ' + site.name}
+  description="Essays and research on AI in healthcare, digital assets and everyday life by Tobé Madu."
+  path="/writing/"
 >
-  <div class="wrap">
+  <div class="wrap archive">
     <header class="page-title">
-      <p class="kicker">Writing</p>
-      <h1>Research, notes, and essays</h1>
-      <p>Selected research and notes.</p>
+      <p class="kicker">Tobé Madu</p>
+      <h1>Writing</h1>
+      <p>For journal articles and conference work, see <a href={withBase('/#publications')}>publications</a>.</p>
     </header>
-    <ul class="writing-list">
-      {
-        writing.map((entry) => (
-          <li>
-            <span class="meta">{entry.data.kind === 'link' ? 'LinkedIn' : formatDate(entry.data.date)}</span>
-            <div>
-              <a href={writingHref(entry)}>{entry.data.title}</a>
-              <p>{entry.data.description}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    {topics.map((topic) => {
+      const entries = writing.filter(({ data }) => data.topic === topic);
+      return entries.length > 0 && (
+        <section class="section">
+          <h2>{topic}</h2>
+          <WritingList entries={entries} />
+        </section>
+      );
+    })}
   </div>
 </Base>

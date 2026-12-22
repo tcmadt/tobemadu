@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  article?: boolean;
 }
 
 const {
   title = `${site.name} · ${site.headline}`,
   description = site.description,
   path = '/',
+  article = false,
 } = Astro.props;
 
 const canonical = new URL(withBase(path === '/' ? '/' : path), Astro.site);
@@ -31,7 +33,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" href={withBase('/favicon.ico')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -52,7 +54,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           {
             nav.map((item) => {
               const href = withBase(item.href);
-              const isWriting = item.href === '/writing' && currentPath.endsWith('/writing');
+              const isWriting = item.href === '/writing/' && currentPath.endsWith('/writing');
               return (
                 <a href={href} aria-current={isWriting ? 'page' : undefined}>
                   {item.label}

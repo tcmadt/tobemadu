@@ -1,136 +1,139 @@
 ---
 import { getCollection } from 'astro:content';
 import EmailCopy from '../components/EmailCopy.astro';
+import StudyFigure from '../components/StudyFigure.astro';
+import WritingList from '../components/WritingList.astro';
 import Base from '../layouts/Base.astro';
-import { bio, formatDate, site, withBase } from '../lib/site';
+import { publications } from '../lib/publications';
+import { demoPath, site, withBase } from '../lib/site';
 
-const featuredOrder = [
-  'do-altcoins-outperform-bitcoin',
-  'rethinking-ai-assisted-analytics-workflows',
-  'linkedin-featured',
+const writing = await getCollection('writing');
+const featured = writing
+  .filter(({ data }) => data.featuredOrder !== undefined)
+  .sort((a, b) => a.data.featuredOrder! - b.data.featuredOrder!)
+  .slice(0, 3);
+const paper = writing.find(({ id }) => id === 'do-altcoins-outperform-bitcoin');
+if (!paper?.data.externalUrl) throw new Error('Missing interactive Bitcoin paper');
+const projects = [
+  {
+    type: 'Healthcare',
+    title: 'Can AI Reconstruct a Treatment History?',
+    url: withBase(demoPath),
+    description: 'Check the source notes for three fictional wounds. Change what counts as treatment and see which wounds still qualify for a study.',
+  },
+  {
+    type: 'Markets',
+    title: paper.data.title,
+    url: paper.data.externalUrl,
+    description: paper.data.description,
+  },
+  {
+    type: 'Consumer app',
+    title: 'Possible',
+    url: 'https://possible-reality.com/',
+    description: 'Invite someone into a story built from the things you both share. I’m exploring whether a fictional experience can start a real conversation.',
+  },
 ];
-
-const writing = (await getCollection('writing'))
-  .filter((entry) => entry.data.featured)
-  .sort((a, b) => featuredOrder.indexOf(a.id) - featuredOrder.indexOf(b.id));
-
-function writingHref(entry: (typeof writing)[number]) {
-  return entry.data.externalUrl ?? withBase(`/writing/${entry.id}`);
-}
 ---
 
 <Base>
   <div class="wrap">
     <section class="hero">
-      <p class="kicker">{site.location}</p>
-      <h1>{site.name}</h1>
-      <p class="headline">{site.headline}</p>
-      <div class="bio">
-        {bio.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="identity">
+        <p class="kicker">{site.location}</p>
+        <h1>{site.name}</h1>
       </div>
-      <ul class="links">
-        <li><EmailCopy /></li>
-        <li><a href={site.linkedin}>LinkedIn</a></li>
+      <img class="portrait" src={withBase('/tobe-madu.jpg')} alt="Tobé Madu" width="760" height="760" fetchpriority="high" />
+      <div class="bio">
+        <p class="headline">{site.headline}</p>
+        <p>I’m a biomedical engineer turned data scientist. At Net Health, I led a five-person analytics team and studied how wounds heal in everyday care.</p>
+        <p>These days I’m interested in what AI can learn from a patient’s chart and what we should have recorded in the first place.</p>
+        <p>I also build consumer apps, research digital assets and write about the odd things that catch my attention.</p>
+        <ul class="links">
+          <li><EmailCopy /></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="section-head">
+        <h2>Selected writing</h2>
+        <a class="text-link" href={withBase('/writing/')}>All writing <span aria-hidden="true">→</span></a>
+      </div>
+      <WritingList entries={featured} />
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="project-layout">
+        <ul class="reading-list">
+          {projects.map(project => (
+            <li>
+              <span class="meta">{project.type}</span>
+              <div>
+                <a class="item-link" href={project.url}>
+                  {project.title}{project.url.startsWith('https:') && <span class="out" aria-hidden="true"> ↗</span>}
+                </a>
+                <p>{project.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <StudyFigure />
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <h2>Publications</h2>
+      <ul class="reading-list">
+        {publications.map(pub => (
+          <li>
+            <span class="meta">{pub.year}</span>
+            <div>
+              <a class="item-link" href={pub.url}>{pub.title}<span class="out" aria-hidden="true"> ↗</span></a>
+              <p>{pub.journal} · {pub.type}</p>
+            </div>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section class="section" id="work">
-      <h2>Selected work</h2>
-
-      <article class="role">
-        <div class="role-head">
-          <h3>Net Health</h3>
-          <p class="dates">Apr 2020 – Aug 2026</p>
-        </div>
-        <p class="role-title">
-          Team Lead, Data Science — BI &amp; Analytics, Nov 2023 – Aug 2026 · Data Scientist, Apr 2020 – Nov 2023
-        </p>
-        <ul class="metrics">
-          <li>
-            <span class="metric">~$20K → ~$10K/mo</span>
-            <span class="metric-copy">Cut Microsoft analytics spend by moving from pay-as-you-go A-SKU to reserved capacity.</span>
-          </li>
-          <li>
-            <span class="metric">12 core reports</span>
-            <span class="metric-copy">Redesigned reporting into a star-schema Power BI architecture, migrating Sisense and SSRS.</span>
-          </li>
-          <li>
-            <span class="metric">7 months → ~1 month</span>
-            <span class="metric-copy">Used AI-assisted workflows to cut custom report turnaround.</span>
-          </li>
-          <li>
-            <span class="metric">4 teams</span>
-            <span class="metric-copy">Launched self-serve analytics for Analytics, Marketing, Operations, and Sales.</span>
-          </li>
-          <li>
-            <span class="metric">~10 posters · 1 paper</span>
-            <span class="metric-copy">Built a real-world data consulting practice, including conference posters and a peer-reviewed publication.</span>
-          </li>
-        </ul>
-      </article>
-
-      <article class="role">
-        <div class="role-head">
-          <h3>Tissue Analytics</h3>
-          <p class="dates">Jan 2018 – Apr 2020</p>
-        </div>
-        <p class="role-title">Biomedical Engineer, Data Science &amp; Analytics</p>
-        <ul class="metrics">
-          <li>
-            <span class="metric">5M-row datasets</span>
-            <span class="metric-copy">Prepared real-world wound data for machine learning in Python.</span>
-          </li>
-          <li>
-            <span class="metric">Clinical + commercial</span>
-            <span class="metric-copy">Built clinical value models and commercial analytics demos.</span>
-          </li>
-        </ul>
-      </article>
-
-      <article class="role">
-        <div class="role-head">
-          <h3>GlobalData</h3>
-          <p class="dates">Sep 2015 – Jan 2018</p>
-        </div>
-        <p class="role-title">Research Analyst, Medical Devices</p>
-        <ul class="metrics">
-          <li>
-            <span class="metric">5 markets</span>
-            <span class="metric-copy">Built market forecast models across medical-device markets.</span>
-          </li>
-          <li>
-            <span class="metric">50+ interviews</span>
-            <span class="metric-copy">Ran primary-research interviews.</span>
-          </li>
-        </ul>
-      </article>
-
-      <article class="role">
-        <div class="role-head">
-          <h3>Education &amp; credentials</h3>
-        </div>
-        <ul class="education">
-          <li>M.A.Sc., Mechanical Engineering · University of Toronto</li>
-          <li>B.Sc., Biomedical Engineering · Johns Hopkins University</li>
-          <li>CFA Level III passed (not a charterholder)</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="section" id="writing">
-      <h2>Writing &amp; research</h2>
-      <ul class="writing-list">
-        {
-          writing.map((entry) => (
-            <li>
-              <span class="meta">{entry.data.kind === 'link' ? 'LinkedIn' : formatDate(entry.data.date)}</span>
-              <div>
-                <a href={writingHref(entry)}>{entry.data.title}</a>
-                <p>{entry.data.description}</p>
-              </div>
-            </li>
-          ))
-        }
+      <h2>Experience</h2>
+      <ul class="reading-list experience">
+        <li>
+          <span class="meta">2020 – 2026</span>
+          <div>
+            <h3>Net Health</h3>
+            <p class="role">Team Lead, Data Science · Previously Data Scientist</p>
+            <p>Led the migration of 12 core reports to Power BI. We halved monthly Microsoft analytics costs from about $20,000 to $10,000 and cut custom report turnaround from as long as seven months to about one. I also built a real-world data consulting practice.</p>
+          </div>
+        </li>
+        <li>
+          <span class="meta">2018 – 2020</span>
+          <div>
+            <h3>Tissue Analytics</h3>
+            <p class="role">Biomedical Engineer, Data Science &amp; Analytics</p>
+            <p>Prepared five million rows of wound data for machine learning and built models to evaluate the clinical value of wound care products.</p>
+          </div>
+        </li>
+        <li>
+          <span class="meta">2015 – 2018</span>
+          <div>
+            <h3>GlobalData</h3>
+            <p class="role">Research Analyst, Medical Devices</p>
+            <p>Interviewed more than 50 industry participants and built forecasts for five medical device markets.</p>
+          </div>
+        </li>
+        <li>
+          <span class="meta">Education</span>
+          <div>
+            <p>M.A.Sc., Mechanical Engineering · University of Toronto</p>
+            <p>B.Sc., Biomedical Engineering · Johns Hopkins University</p>
+            <p>CFA Level III passed (not a charterholder)</p>
+          </div>
+        </li>
       </ul>
     </section>
   </div>
