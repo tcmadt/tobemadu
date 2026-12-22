@@ -6,8 +6,6 @@ export const site = {
     'Tobe Madu leads analytics teams and builds decision-support systems. Atlanta-based data and analytics leader, builder, and digital-asset researcher.',
   email: 'tobe.madu@gmail.com',
   linkedin: 'https://www.linkedin.com/in/tobemadu/',
-  github: 'https://github.com/tcmadt',
-  researchPaper: 'https://tcmadt.github.io/coin-history-research/',
 } as const;
 
 export const bio = [
@@ -17,7 +15,6 @@ export const bio = [
 
 export const nav = [
   { href: '/#work', label: 'Work' },
-  { href: '/#projects', label: 'Projects' },
   { href: '/writing', label: 'Writing' },
   { href: '/#contact', label: 'Contact' },
 ] as const;

@@ -4,9 +4,15 @@ import EmailCopy from '../components/EmailCopy.astro';
 import Base from '../layouts/Base.astro';
 import { bio, formatDate, site, withBase } from '../lib/site';
 
+const featuredOrder = [
+  'do-altcoins-outperform-bitcoin',
+  'rethinking-ai-assisted-analytics-workflows',
+  'linkedin-featured',
+];
+
 const writing = (await getCollection('writing'))
   .filter((entry) => entry.data.featured)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a, b) => featuredOrder.indexOf(a.id) - featuredOrder.indexOf(b.id));
 
 function writingHref(entry: (typeof writing)[number]) {
   return entry.data.externalUrl ?? withBase(`/writing/${entry.id}`);
@@ -25,7 +31,6 @@ function writingHref(entry: (typeof writing)[number]) {
       <ul class="links">
         <li><EmailCopy /></li>
         <li><a href={site.linkedin}>LinkedIn</a></li>
-        <li><a href={site.github}>GitHub</a></li>
       </ul>
     </section>
 
@@ -112,33 +117,8 @@ function writingHref(entry: (typeof writing)[number]) {
       </article>
     </section>
 
-    <section class="section" id="projects">
-      <h2>Projects &amp; research</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>
-            <a href={site.researchPaper}>Do Altcoins Outperform Bitcoin?</a>
-          </h3>
-          <p>
-            Empirical historical study of altcoin versus Bitcoin performance. An interactive working paper on how often
-            altcoins beat Bitcoin, and how rarely those wins last.
-          </p>
-        </article>
-        <article class="card">
-          <h3>
-            <a href={withBase('/writing/rethinking-ai-assisted-analytics-workflows')}>
-              Rethinking AI-Assisted Analytics Workflows
-            </a>
-          </h3>
-          <p>
-            Short note on skipping legacy spec handoffs once a model can generate a working first draft directly.
-          </p>
-        </article>
-      </div>
-    </section>
-
     <section class="section" id="writing">
-      <h2>Writing</h2>
+      <h2>Writing &amp; research</h2>
       <ul class="writing-list">
         {
           writing.map((entry) => (
