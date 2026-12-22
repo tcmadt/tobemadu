@@ -23,9 +23,9 @@ Take three lines from an imaginary chart.
 >
 > Thursday. Dressing A applied in clinic.
 >
-> Following Monday. Patient says the box never arrived.
+> Following Monday. Patient says the box of Dressing A never arrived.
 
-A search for the dressing would return three hits. I can defend one application. I can also tell you something useful about why the plan might have changed.
+A search for “Dressing A” would return three hits. Only Thursday’s note confirms an application. Now I want to know what the patient used at home while they waited for the box.
 
 That’s where I’d start testing a language model. Give it the notes and ask it to build a timeline for each wound. For every entry, I’d want the date, the product, what happened, who reported it and the exact words that support the answer.
 
