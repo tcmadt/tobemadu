@@ -14,7 +14,7 @@ const { entries, showStatus = true } = Astro.props;
     <li>
       <div class="entry-date meta">
         <time datetime={day(data.date)}>{formatDate(data.date)}</time>
-        {showStatus && data.draft && <span>{data.version === 1 ? 'First draft' : 'Draft'}</span>}
+        {showStatus && data.draft && <span>Draft</span>}
       </div>
       <div>
         <a class="item-link" href={data.externalUrl ?? withBase('/writing/' + id + '/')}>
