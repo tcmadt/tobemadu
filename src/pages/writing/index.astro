@@ -22,7 +22,7 @@ const drafts = writing.filter(({ data }) => data.draft).length;
       <p class="deck">I keep coming back to the same question. <em>Compared to what?</em></p>
       <p class="preface">A coin can double in dollars and still lose to Bitcoin. A plot of land can go up in price and still buy you exactly one plot. I write about the comparisons we make, often without realizing we’ve made one.</p>
       <div class="writing-links">
-        {drafts > 0 && <a class="text-link" href={withBase('/writing/drafts/')}>First drafts ({drafts}) →</a>}
+        {drafts > 0 && <a class="text-link" href={withBase('/writing/drafts/')}>Drafts ({drafts}) →</a>}
         <a href={withBase('/#publications')}>Journal articles and conference work</a>
       </div>
     </header>
