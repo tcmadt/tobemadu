@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import WoundMap from '../../components/WoundMap.astro';
 import Base from '../../layouts/Base.astro';
 import { day, demoPath, emailLink, fullDate, reviewPath, site, studyPath, withBase } from '../../lib/site';
 import { assembleHistory, changesBetween } from '../../lib/versions.mjs';
@@ -66,6 +67,7 @@ const nextEntry = next ? await getEntry('writing', next) : null;
         <a href="#versions">Version history ({history.length})</a>
       </div>
     </header>
+    {slug === 'mapping-wound-healing' && <WoundMap />}
     <div class="prose">
       <Content />
     </div>
