@@ -5,5 +5,4 @@ date: 2026-07-09
 kind: essay
 topic: Personal Essays
 externalUrl: https://dyaspora.substack.com/p/dangerous-beautiful-things
-featuredOrder: 3
 ---

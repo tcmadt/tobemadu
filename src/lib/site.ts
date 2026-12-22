@@ -31,3 +31,13 @@ export function formatDate(date: Date): string {
     timeZone: 'UTC',
   }).format(date);
 }
+
+export const reviewPath = '/evidence-review/';
+
+export const day = (date: Date) => date.toISOString().slice(0, 10);
+export const fullDate = (date: Date) => new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+}).format(date);
+
+export const emailLink = (subject: string, body: string) =>
+  'mailto:' + site.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
