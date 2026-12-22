@@ -1,0 +1,89 @@
+---
+import { site } from '../lib/site';
+---
+
+<span class="email-copy">
+  <a href={`mailto:${site.email}`}>{site.email}</a>
+  <button
+    type="button"
+    class="copy-email"
+    data-copy-email={site.email}
+    aria-label={`Copy ${site.email}`}
+  >
+    Copy
+  </button>
+</span>
+
+<script>
+  const RESET_MS = 2000;
+
+  function fallbackCopy(text: string): boolean {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.setAttribute('aria-hidden', 'true');
+    field.style.position = 'fixed';
+    field.style.top = '0';
+    field.style.left = '-9999px';
+    document.body.appendChild(field);
+    field.focus();
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+
+    document.body.removeChild(field);
+    return copied;
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Clipboard API can be blocked; use the fallback below.
+      }
+    }
+
+    return fallbackCopy(text);
+  }
+
+  function markCopied(button: HTMLButtonElement) {
+    const email = button.dataset.copyEmail ?? '';
+    const previousTimer = Number(button.dataset.copyTimer);
+    if (previousTimer) window.clearTimeout(previousTimer);
+
+    button.textContent = 'Copied';
+    button.dataset.copied = 'true';
+    button.setAttribute('aria-label', 'Copied');
+
+    const timer = window.setTimeout(() => {
+      button.textContent = 'Copy';
+      delete button.dataset.copied;
+      button.setAttribute('aria-label', `Copy ${email}`);
+      delete button.dataset.copyTimer;
+    }, RESET_MS);
+
+    button.dataset.copyTimer = String(timer);
+  }
+
+  document.addEventListener('click', async (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest<HTMLButtonElement>('[data-copy-email]');
+    if (!button) return;
+
+    const email = button.dataset.copyEmail;
+    if (!email) return;
+
+    const copied = await copyText(email);
+    if (copied) markCopied(button);
+  });
+</script>

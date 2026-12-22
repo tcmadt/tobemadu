@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import EmailCopy from '../components/EmailCopy.astro';
 import Base from '../layouts/Base.astro';
 import { bio, formatDate, site, withBase } from '../lib/site';
 
@@ -22,7 +23,7 @@ function writingHref(entry: (typeof writing)[number]) {
         {bio.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <ul class="links">
-        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        <li><EmailCopy /></li>
         <li><a href={site.linkedin}>LinkedIn</a></li>
         <li><a href={site.github}>GitHub</a></li>
       </ul>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import EmailCopy from '../components/EmailCopy.astro';
 import { nav, site, withBase } from '../lib/site';
 
 interface Props {
@@ -71,7 +72,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           {site.name} · {site.location}
         </p>
         <div class="footer-links">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <EmailCopy />
           <a href={site.linkedin}>LinkedIn</a>
           <a href={site.github}>GitHub</a>
         </div>
