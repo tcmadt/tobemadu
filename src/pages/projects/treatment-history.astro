@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { demoPath, site, studyPath, withBase } from '../../lib/site';
+import { demoPath, reviewPath, site, studyPath, withBase } from '../../lib/site';
 import { cases, rules, summarize } from '../../lib/treatments.mjs';
 
 const title = 'Can AI Reconstruct a Treatment History?';
@@ -85,6 +85,7 @@ const initialSummary = summarize(rules[initial]);
       <h2>How this example works</h2>
       <p>The notes and highlighted labels were created with AI for this example. The labels are fixed. Changing the rule runs a count in your browser. The first rule searches for the product name. The next two use the labels on each note.</p>
       <p>These three cases illustrate interpretation errors. They cannot establish model accuracy or compare treatments. That would take independent review of new records. The two-visit threshold is illustrative and covers just one part of the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9013592/">published study’s criteria</a>.</p>
+      <p>Considering a study with records like these? <a href={withBase(reviewPath)}>Check which questions the data could answer.</a></p>
       <p><a href="https://github.com/tcmadt/tobemadu/blob/main/src/lib/treatments.mjs">Inspect the notes and counting rules on GitHub ↗</a></p>
     </section>
     <nav class="article-links" aria-label="Continue reading">

@@ -8,6 +8,9 @@ interface Props {
   description?: string;
   path?: string;
   article?: boolean;
+  noindex?: boolean;
+  published?: Date;
+  updated?: Date;
 }
 
 const {
@@ -15,6 +18,7 @@ const {
   description = site.description,
   path = '/',
   article = false,
+  noindex = false, published, updated,
 } = Astro.props;
 
 const canonical = new URL(withBase(path === '/' ? '/' : path), Astro.site);
@@ -28,6 +32,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
@@ -54,9 +61,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           {
             nav.map((item) => {
               const href = withBase(item.href);
-              const isWriting = item.href === '/writing/' && currentPath.endsWith('/writing');
+              const isWriting = item.href === '/writing/' && (currentPath + '/').startsWith(href);
               return (
-                <a href={href} aria-current={isWriting ? 'page' : undefined}>
+                <a href={href} aria-current={isWriting ? (currentPath.endsWith('/writing') ? 'page' : 'location') : undefined}>
                   {item.label}
                 </a>
               );

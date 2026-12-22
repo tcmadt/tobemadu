@@ -2,6 +2,10 @@
 title: I Automated the Wrong Workflow
 description: We cut report turnaround from as long as seven months to about one. I still think we started in the wrong place.
 date: 2026-12-22
+version: 2
+updated: 2026-12-22
+change: I rewrote the argument around the cost of getting a report wrong and added an example of what a client can catch in a draft.
+question: Which part of your workflow would you skip if the first draft took ten minutes?
 kind: note
 topic: AI & Healthcare
 featuredOrder: 2

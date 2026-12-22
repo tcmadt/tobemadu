@@ -7,6 +7,7 @@ import { site, topics, withBase } from '../../lib/site';
 const writing = (await getCollection('writing')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id),
 );
+const drafts = writing.filter(({ data }) => data.draft).length;
 ---
 
 <Base
@@ -18,7 +19,12 @@ const writing = (await getCollection('writing')).sort(
     <header class="page-title">
       <p class="kicker">Tobé Madu</p>
       <h1>Writing</h1>
-      <p>For journal articles and conference work, see <a href={withBase('/#publications')}>publications</a>.</p>
+      <p class="deck">I keep coming back to the same question. <em>Compared to what?</em></p>
+      <p class="preface">A coin can double in dollars and still lose to Bitcoin. A plot of land can go up in price and still buy you exactly one plot. I write about the comparisons we make, often without realizing we’ve made one.</p>
+      <div class="writing-links">
+        {drafts > 0 && <a class="text-link" href={withBase('/writing/drafts/')}>First drafts ({drafts}) →</a>}
+        <a href={withBase('/#publications')}>Journal articles and conference work</a>
+      </div>
     </header>
     {topics.map((topic) => {
       const entries = writing.filter(({ data }) => data.topic === topic);

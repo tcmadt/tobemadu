@@ -1,0 +1,149 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { day, demoPath, emailLink, fullDate, reviewPath, site, studyPath, withBase } from '../../lib/site';
+import { assembleHistory, changesBetween } from '../../lib/versions.mjs';
+
+type Edition = CollectionEntry<'writing'> | CollectionEntry<'versions'>;
+interface Props {
+  slug: string;
+  entry: Edition;
+  history: Edition[];
+  pinned: boolean;
+  next?: string;
+}
+
+export async function getStaticPaths() {
+  const current = await getCollection('writing', ({ data }) => !data.externalUrl);
+  const snapshots = await getCollection('versions');
+  const histories = assembleHistory(current, snapshots);
+  return current.flatMap((latest) => {
+    const slug = latest.id;
+    const history = histories.get(slug) as Edition[];
+    const next = latest.data.next;
+    if (next && !histories.has(next)) throw new Error('Unknown next article ' + next);
+    const route = (entry: Edition, pinned: boolean) => ({
+      params: { path: pinned ? slug + '/versions/' + entry.data.version : slug },
+      props: { slug, entry, history, pinned, next },
+    });
+    return [route(latest, false), ...history.map(entry => route(entry, true))];
+  });
+}
+
+const { slug, entry, history, pinned, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const path = '/writing/' + slug + '/';
+const permalink = (v: number) => path + 'versions/' + v + '/';
+const active = permalink(data.version);
+const older = data.version < history.length;
+const previous = history[data.version - 2];
+const edits = previous ? changesBetween(previous, entry) : [];
+const versionURL = new URL(withBase(active), Astro.site).href;
+const prompt = data.question ?? 'Where did I lose you, or what would you add?';
+const feedback = emailLink('Re: ' + data.title + ' (v' + data.version + ')', versionURL + '\n\n' + prompt + '\n\n');
+const nextEntry = next ? await getCollection('writing', ({ id }) => id === next).then(rows => rows[0]) : null;
+---
+
+<Base title={data.title + (pinned ? ' · Version ' + data.version : '') + ' · ' + site.name}
+  description={data.description} path={pinned ? active : path} article
+  published={data.date} updated={data.updated} noindex={pinned || data.draft}>
+  <article class="wrap article">
+    {pinned && (
+      <aside class="edition-banner">
+        <span>{older ? 'Earlier version' : 'Permanent link'} · {data.version} of {history.length}</span>
+        <a href={withBase(path)}>Read the latest version →</a>
+      </aside>
+    )}
+    <header class="page-title">
+      <p class="kicker">{data.topic}{data.draft && <span> · {data.version === 1 ? 'First draft' : 'Draft'}</span>}</p>
+      <h1>{data.title}</h1>
+      <p class="deck">{data.description}</p>
+      <div class="byline">
+        <span>First posted <time datetime={day(data.date)}>{fullDate(data.date)}</time></span>
+        {data.updated && day(data.updated) !== day(data.date) &&
+          <span>Revised <time datetime={day(data.updated)}>{fullDate(data.updated)}</time></span>}
+        <a href="#versions">Version history ({history.length})</a>
+      </div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {path === studyPath && !older && (
+      <div class="connections">
+        <a href={withBase(demoPath)}>Try the treatment timeline →</a>
+        <a href={withBase(reviewPath)}>Could your data support a study? →</a>
+      </div>
+    )}
+    <section class="response">
+      <h2>{prompt}</h2>
+      <a href={feedback}>Send me feedback on version {data.version} ↗</a>
+    </section>
+    <section class="history" id="versions" aria-labelledby="history-title">
+      <h2 id="history-title">Version history</h2>
+      <ol>
+        {[...history].reverse().map(({ data: item }) => {
+          const date = item.updated ?? item.date;
+          return (
+            <li>
+              <div class="version-line">
+                <a href={withBase(permalink(item.version))} aria-current={item.version === data.version ? 'true' : undefined}>
+                  Version {item.version}
+                </a>
+                <time datetime={day(date)}>{fullDate(date)}</time>
+                {item.version === data.version && <span class="meta">Reading now</span>}
+              </div>
+              <p>{item.change ?? (item.draft ? 'First draft' : 'Original text')}</p>
+            </li>
+          );
+        })}
+      </ol>
+      {previous && edits.length > 0 && (
+        <details>
+          <summary>Compare versions {data.version - 1} and {data.version}</summary>
+          <div class="changes">
+            {edits.map(edit => (
+              <div class:list={['change', {after: edit.type === 'After'}]}>
+                <span class="meta">{edit.type}</span>
+                <p>{edit.text}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+      {older && <a href={withBase(path)}>Return to the latest version →</a>}
+    </section>
+    <nav class="article-links" aria-label="Continue reading">
+      <a href={withBase('/writing/')}>← All writing</a>
+      {nextEntry
+        ? <a href={withBase('/writing/' + nextEntry.id + '/')}>{nextEntry.data.title} →</a>
+        : path !== studyPath && <a href={withBase(studyPath)}>Read about the wound study →</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .byline, .version-line, .edition-banner, .connections {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.15rem;
+    color: var(--muted); font-size: .97rem;
+  }
+  .edition-banner { justify-content: space-between; margin-bottom: 2rem; background: #eaf0e9; padding: .75rem 1rem; }
+  .connections { margin-top: 1.5rem; font-size: 1.05rem; }
+  .response, .history { margin-top: 2.25rem; border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+  .response h2 { font-size: 1.52rem; max-width: 34rem; margin-bottom: .65rem; text-wrap: pretty; }
+  .history { scroll-margin-top: 2rem; font-size: 1rem; }
+  .history h2 { font-size: 1.4rem; }
+  .history ol { list-style: none; padding: 0; margin: .8rem 0; }
+  .history li + li { margin-top: 1rem; }
+  .version-line a { font-weight: 600; }
+  .version-line .meta { color: var(--accent); }
+  .history p { margin: .15rem 0 0; color: var(--muted); }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  .changes { margin: 1rem 0; }
+  .change { border-left: 2px solid #ad715b; padding: .4rem 1rem .6rem; background: #f6ede7; }
+  .after { border-color: #467257; background: #ebf1ea; }
+  .change p, .change .meta { color: var(--ink); }
+  .change p { white-space: pre-line; }
+  .article-links a:last-child { text-align: right; margin-left: auto; }
+  .article-links a:only-child { margin-left: 0; }
+</style>

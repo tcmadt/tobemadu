@@ -1,17 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, withBase } from '../lib/site';
+import { day, formatDate, withBase } from '../lib/site';
 
 interface Props {
   entries: CollectionEntry<'writing'>[];
+  showStatus?: boolean;
 }
-const { entries } = Astro.props;
+const { entries, showStatus = true } = Astro.props;
 ---
 
 <ul class="reading-list">
   {entries.map(({ id, data }) => (
     <li>
-      <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+      <div class="entry-date meta">
+        <time datetime={day(data.date)}>{formatDate(data.date)}</time>
+        {showStatus && data.draft && <span>{data.version === 1 ? 'First draft' : 'Draft'}</span>}
+      </div>
       <div>
         <a class="item-link" href={data.externalUrl ?? withBase('/writing/' + id + '/')}>
           {data.title}{data.externalUrl && <span class="out" aria-hidden="true"> ↗</span>}
@@ -21,3 +25,11 @@ const { entries } = Astro.props;
     </li>
   ))}
 </ul>
+
+<style>
+  .entry-date { display: flex; flex-direction: column; gap: .15rem; }
+  .entry-date span { color: var(--accent); }
+  @media (max-width: 720px) {
+    .entry-date { flex-direction: row; gap: 1rem; }
+  }
+</style>

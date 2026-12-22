@@ -2,6 +2,10 @@
 title: What AI Could Have Changed in Our Study of 2,222 Diabetic Foot Ulcers
 description: Two wounds can have the same number of recorded treatments and very different histories. How much of that difference could we recover today?
 date: 2026-12-22
+version: 2
+updated: 2026-12-22
+change: I fixed the third chart note so that searching for Dressing A really does return three hits. Only one confirms an application.
+question: What would you ask a patient at the next visit?
 kind: essay
 topic: AI & Healthcare
 featuredOrder: 1

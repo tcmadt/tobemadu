@@ -424,3 +424,7 @@ h3 {
 @media (max-width: 360px) {
   .nav { justify-content: flex-start; gap: .2rem .8rem; }
 }
+
+.writing-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.25rem; }
+.preface { max-width: 40rem; font-size: 1.12rem; }
+.intro-link { text-wrap: pretty; }
