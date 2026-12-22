@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { nav, site, withBase } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = `${site.name} · ${site.headline}`,
+  description = site.description,
+  path = '/',
+} = Astro.props;
+
+const canonical = new URL(withBase(path === '/' ? '/' : path), Astro.site);
+const ogImage = new URL(withBase('/og.png'), Astro.site);
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#FAF9F6" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap inner">
+        <a class="brand" href={withBase('/')}>{site.name}</a>
+        <nav class="nav" aria-label="Primary">
+          {
+            nav.map((item) => {
+              const href = withBase(item.href);
+              const isWriting = item.href === '/writing' && currentPath.endsWith('/writing');
+              return (
+                <a href={href} aria-current={isWriting ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap inner">
+        <p>
+          {site.name} · {site.location}
+        </p>
+        <div class="footer-links">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href={site.github}>GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
