@@ -1,0 +1,182 @@
+---
+import Base from '../../layouts/Base.astro';
+import { demoPath, site, studyPath, withBase } from '../../lib/site';
+import { cases, rules, summarize } from '../../lib/treatments.mjs';
+
+const title = 'Can AI Reconstruct a Treatment History?';
+const description = 'Explore 18 fictional notes. See how the definition of treatment changes which wounds would enter a study.';
+const initial = 2;
+---
+
+<Base title={title + ' · ' + site.name} description={description} path={demoPath}>
+  <article class="wrap experiment">
+    <header class="page-title">
+      <p class="kicker">Interactive study · Synthetic data</p>
+      <h1>{title}</h1>
+      <p class="deck">Suppose a study requires two visits with evidence of treatment. What counts as evidence?</p>
+      <p class="intro">Each wound has six weekly notes. Change the rule for Dressing A, then select a wound to check the source text. All 18 notes are fictional.</p>
+    </header>
+
+    <div class="explorer">
+      <fieldset class="controls" id="rule">
+        <legend>What counts as treatment?</legend>
+        <div class="options">
+          {rules.map((rule, index) => (
+            <label>
+              <input type="radio" name="rule" value={index} checked={index === initial} />
+              <span>{rule.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="definition" id="definition">{rules[initial].description}</p>
+      <fieldset class="matrix">
+        <legend class="sr-only">Select a wound to inspect its notes</legend>
+        <div class="row column-head" aria-hidden="true">
+          <span>Wound</span>
+          <span class="visits">{cases[0].notes.map((_, index) => <span>{index+1}</span>)}</span>
+          <span>Visits</span>
+        </div>
+        {cases.map((item, index) => (
+          <label class="row wound">
+            <span><input type="radio" name="wound" value={index} checked={index === 0} />{item.wound}</span>
+            <span class="visits" aria-hidden="true">
+              {item.notes.map(note => <span class="dot" data-counted={String(rules[initial].matches(note))} />)}
+            </span>
+            <span class="count">
+              <b>{summarize(rules[initial]).counts[index]}</b><span class="sr-only"> qualifying visits</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <p class="result" role="status" aria-atomic="true" id="summary">
+        {summarize(rules[initial]).eligible} of {cases.length} wounds qualify for the study.
+      </p>
+      <noscript><p>JavaScript is off. All notes appear below using the clinic-only rule.</p></noscript>
+    </div>
+
+    <div class="evidence">
+      {cases.map((item, index) => (
+        <section data-wound={index}>
+          <h2>{item.wound} <span>· Visit notes</span></h2>
+          <ol>
+            {item.notes.map((note, i) => {
+              const [before, after] = note.text.split(note.evidence);
+              return (
+                <li>
+                  <div class="meta">Week {i+1}<br /><strong>{note.label}</strong></div>
+                  <p>{before}<mark>{note.evidence}</mark>{after}</p>
+                  <span class="verdict" data-counted={String(rules[initial].matches(note))}>
+                    {rules[initial].matches(note) ? 'Counts' : 'Excluded'}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+
+    <section class="prose methods">
+      <h2>What the numbers mean</h2>
+      <p>The left heel has five mentions, three visits with evidence of use and two clinic applications. Each dot represents one visit. Two home applications reported in one note still count as one visit. An empty dot means the note falls short of the rule. It tells us nothing certain about what happened outside the clinic.</p>
+      <p>I’d want a useful model to show me the words behind each label. Look at the first note for the right toe. The dressing was applied, but to a different wound.</p>
+      <h2>How this example works</h2>
+      <p>The notes and highlighted labels were created with AI for this example. The labels are fixed. Changing the rule runs a count in your browser. The first rule searches for the product name. The next two use the labels on each note.</p>
+      <p>These three cases illustrate interpretation errors. They cannot establish model accuracy or compare treatments. That would take independent review of new records. The two-visit threshold is illustrative and covers just one part of the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9013592/">published study’s criteria</a>.</p>
+      <p><a href="https://github.com/tcmadt/tobemadu/blob/main/src/lib/treatments.mjs">Inspect the notes and counting rules on GitHub ↗</a></p>
+    </section>
+    <nav class="article-links" aria-label="Continue reading">
+      <a href={withBase('/#projects')}>← Projects</a>
+      <a href={withBase(studyPath)}>Read the essay →</a>
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import { cases, rules, summarize } from '../../lib/treatments.mjs';
+
+  const explorer = document.querySelector<HTMLElement>('.explorer')!;
+  const rows = explorer.querySelectorAll('.wound');
+  const sections = document.querySelectorAll<HTMLElement>('[data-wound]');
+  const definition = document.querySelector('#definition')!;
+  const summary = document.querySelector('#summary')!;
+  const selected = (name: string) =>
+    Number(explorer.querySelector<HTMLInputElement>('input[name="' + name + '"]:checked')!.value);
+
+  function render() {
+    const active = selected('wound');
+    const rule = rules[selected('rule')];
+    const { counts, eligible } = summarize(rule);
+    definition.textContent = rule.description;
+    rows.forEach((row, i) => {
+      row.querySelector('b')!.textContent = String(counts[i]);
+      row.querySelectorAll<HTMLElement>('.dot').forEach((dot, j) => {
+        dot.dataset.counted = String(rule.matches(cases[i].notes[j]));
+      });
+      sections[i].hidden = i !== active;
+      if (i !== active) return;
+      sections[i].querySelectorAll<HTMLElement>('.verdict').forEach((item, j) => {
+        const counted = rule.matches(cases[i].notes[j]);
+        item.dataset.counted = String(counted);
+        item.textContent = counted ? 'Counts' : 'Excluded';
+      });
+    });
+    const visit = counts[active] === 1 ? 'visit' : 'visits';
+    summary.textContent = eligible + ' of ' + cases.length + ' wounds qualify. '
+      + cases[active].wound + ' has ' + counts[active] + ' qualifying ' + visit + '.';
+  }
+
+  explorer.addEventListener('change', render);
+  window.addEventListener('pageshow', render);
+  render();
+</script>
+
+<style>
+  .experiment { max-width: 52rem; }
+  .intro, .definition { font-size: 1.03rem; color: var(--muted); }
+  .explorer { border-block: 1px solid var(--rule); padding-block: 1.6rem; }
+  fieldset { margin: 0; border: none; padding: 0; min-width: 0; }
+  legend { padding: 0; font-weight: 600; }
+  .options { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; margin-top: .6rem; }
+  label { cursor: pointer; }
+  input { margin: 0 .45rem 0 0; accent-color: var(--accent); }
+  .options label { display: flex; align-items: center; min-height: 2.25rem; }
+  .options label:has(:checked), .wound:has(:checked) { color: var(--accent); font-weight: 600; }
+  .definition { margin: .5rem 0 1.4rem; min-height: 3.25em; }
+  .row {
+    display: grid; grid-template-columns: minmax(7.5rem, 1fr) 2fr 3.3rem; align-items: center;
+    padding: .85rem .5rem; border-bottom: 1px solid var(--rule);
+  }
+  .wound:has(:checked) { background: #e9eee7; }
+  .wound:hover { background: #efefe8; }
+  .column-head { font: .8rem var(--mono); color: var(--muted); }
+  .row > :last-child { text-align: center; }
+  .visits { display: grid; grid-template-columns: repeat(6, 1fr); justify-items: center; }
+  .dot { width: .86rem; height: .86rem; border-radius: 50%; border: 1px solid #868579; }
+  .dot[data-counted="true"] { background: var(--accent); border-color: var(--accent); }
+  .count { font: 500 1rem var(--mono); }
+  .result { margin: 1.3rem 0 0; font: 500 1.35rem/1.4 var(--serif); color: var(--accent); }
+  .evidence h2 { margin: 2.2rem 0 1rem; }
+  .evidence h2 span { color: var(--muted); }
+  ol { padding: 0; margin: 0; list-style: none; }
+  li {
+    border-top: 1px solid var(--rule); padding: .95rem 0; display: grid;
+    grid-template-columns: 8.5rem 1fr 5rem; align-items: baseline; gap: 1rem;
+  }
+  li p { margin: 0; }
+  mark { color: var(--ink); background: #f3e7c5; }
+  .verdict { color: var(--muted); text-align: right; font: .78rem var(--mono); }
+  .verdict[data-counted="true"] { font-weight: 500; color: var(--accent); }
+  .methods { margin-top: 2rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 580px) {
+    .row { grid-template-columns: 7rem minmax(0, 1fr) 2.6rem; font-size: .89rem; padding: .9rem .15rem; }
+    .dot { width: .63rem; height: .63rem; }
+    .column-head { font-size: .7rem; }
+    li { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem; }
+    li p { grid-column: 1/-1; grid-row: 2; }
+    li br { display: none; }
+    li strong { margin-left: .75rem; }
+    .definition { min-height: 0; }
+  }
+</style>

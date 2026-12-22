@@ -20,6 +20,14 @@ SANS = "/usr/share/fonts/truetype/macos/Inter-Regular.ttf"
 MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf"
 
 
+MAC_FONTS = Path("/System/Library/Fonts/Supplemental")
+if not Path(SERIF).exists() and MAC_FONTS.exists():
+    SERIF = str(MAC_FONTS / "Georgia.ttf")
+    SERIF_ITALIC = str(MAC_FONTS / "Georgia Italic.ttf")
+    SANS = str(MAC_FONTS / "Arial.ttf")
+    MONO = str(MAC_FONTS / "Courier New.ttf")
+
+
 def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
@@ -46,14 +54,14 @@ def make_og() -> None:
 
     kicker = font(MONO, 22)
     name = font(SERIF, 78)
-    headline = font(SERIF_ITALIC, 32)
+    headline = font(SERIF_ITALIC, 30)
     body = font(SANS, 26)
 
     draw.text((96, 150), "ATLANTA, GA", font=kicker, fill=MUTED)
-    draw.text((96, 200), "Tobe Madu", font=name, fill=INK)
-    draw.text((96, 310), "Data & Analytics Leader  ·  Builder  ·  Digital-Asset Researcher", font=headline, fill=MUTED)
+    draw.text((96, 200), "Tobé Madu", font=name, fill=INK)
+    draw.text((96, 310), "Healthcare Analytics  ·  Artificial Intelligence  ·  Digital Assets", font=headline, fill=MUTED)
     draw.line((96, 380, 520, 380), fill=RULE, width=1)
-    draw.text((96, 410), "Analytics leadership, shipped research, and notes.", font=body, fill=INK)
+    draw.text((96, 410), "Essays, interactive projects and wound care research.", font=body, fill=INK)
     img.save(PUBLIC / "og.png", optimize=True)
 
 

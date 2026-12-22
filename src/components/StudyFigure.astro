@@ -1,0 +1,48 @@
+---
+import { cases, rules, summarize } from '../lib/treatments.mjs';
+import { demoPath, withBase } from '../lib/site';
+
+const { notes } = cases[0];
+---
+
+<aside class="study-figure" aria-labelledby="study-title">
+  <p class="kicker">Interactive study</p>
+  <h2 id="study-title">How often was the dressing used?</h2>
+  <p class="caption">One fictional wound. Six visits.</p>
+  <div class="figure-rows">
+    {rules.map(rule => (
+      <div class="figure-row">
+        <span>{rule.name}</span>
+        <span class="dots" aria-hidden="true">
+          {notes.map(note => <i class:list={{ filled: rule.matches(note) }} />)}
+        </span>
+        <span class="total">{summarize(rule).counts[0]}<span class="sr-only"> of 6 visits</span></span>
+      </div>
+    ))}
+  </div>
+  <a class="text-link" href={withBase(demoPath)}>Explore the notes <span aria-hidden="true">→</span></a>
+</aside>
+
+<style>
+  .study-figure {
+    width: min(100%, 23rem);
+    border-top: 2px solid var(--accent);
+    padding-top: 1.1rem;
+  }
+  .study-figure h2 { font-size: 1.65rem; text-wrap: balance; margin: 0 0 .45rem; }
+  .caption { margin: 0; color: var(--muted); font-size: .98rem; }
+  .figure-rows { margin: 1.3rem 0 1rem; border-bottom: 1px solid var(--rule); }
+  .figure-row {
+    display: grid;
+    grid-template-columns: 6.7rem minmax(5.8rem,1fr) 1.3rem;
+    gap: .9rem;
+    align-items: center;
+    border-top: 1px solid var(--rule);
+    padding: .5rem 0;
+    font-size: .95rem;
+  }
+  .dots { display: flex; justify-content: space-between; align-items: center; }
+  i { width: .68rem; height: .68rem; border-radius: 50%; border: 1px solid #a09d91; }
+  .filled { background-color: var(--accent); border-color: var(--accent); }
+  .total { text-align: right; font: 500 .9rem var(--mono); color: var(--accent); }
+</style>

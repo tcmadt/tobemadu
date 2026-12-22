@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { demoPath, formatDate, site, studyPath, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const entries = await getCollection('writing', ({ data }) => !data.externalUrl);
@@ -11,22 +12,26 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const { data } = entry;
 const { Content } = await render(entry);
+const path = '/writing/' + entry.id + '/';
 ---
 
-<Base
-  title={`${entry.data.title} · Tobe Madu`}
-  description={entry.data.description}
-  path={`/writing/${entry.id}`}
->
-  <article class="wrap">
+<Base title={data.title + ' · ' + site.name} description={data.description} path={path} article>
+  <article class="wrap article">
     <header class="page-title">
-      <p class="kicker">{entry.data.kind}</p>
-      <h1>{entry.data.title}</h1>
-      <p>{entry.data.description}</p>
+      <p class="kicker">{data.topic} · {formatDate(data.date)}</p>
+      <h1>{data.title}</h1>
+      <p class="deck">{data.description}</p>
     </header>
     <div class="prose">
       <Content />
     </div>
+    <nav class="article-links" aria-label="Continue reading">
+      <a href={withBase('/writing/')}>← All writing</a>
+      {path === studyPath
+        ? <a href={withBase(demoPath)}>Try the treatment timeline →</a>
+        : <a href={withBase(studyPath)}>Read about the wound study →</a>}
+    </nav>
   </article>
 </Base>
