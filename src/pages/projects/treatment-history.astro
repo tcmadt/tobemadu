@@ -6,6 +6,7 @@ import { cases, rules, summarize } from '../../lib/treatments.mjs';
 const title = 'Can AI Reconstruct a Treatment History?';
 const description = 'Explore 18 fictional notes. See how the definition of treatment changes which wounds would enter a study.';
 const initial = 2;
+const initialSummary = summarize(rules[initial]);
 ---
 
 <Base title={title + ' · ' + site.name} description={description} path={demoPath}>
@@ -44,13 +45,13 @@ const initial = 2;
               {item.notes.map(note => <span class="dot" data-counted={String(rules[initial].matches(note))} />)}
             </span>
             <span class="count">
-              <b>{summarize(rules[initial]).counts[index]}</b><span class="sr-only"> qualifying visits</span>
+              <b>{initialSummary.counts[index]}</b><span class="sr-only"> of {item.notes.length} visits counted</span>
             </span>
           </label>
         ))}
       </fieldset>
       <p class="result" role="status" aria-atomic="true" id="summary">
-        {summarize(rules[initial]).eligible} of {cases.length} wounds qualify for the study.
+        {initialSummary.eligible} of {cases.length} wounds would qualify for the study.
       </p>
       <noscript><p>JavaScript is off. All notes appear below using the clinic-only rule.</p></noscript>
     </div>
@@ -123,7 +124,7 @@ const initial = 2;
       });
     });
     const visit = counts[active] === 1 ? 'visit' : 'visits';
-    summary.textContent = eligible + ' of ' + cases.length + ' wounds qualify. '
+    summary.textContent = eligible + ' of ' + cases.length + ' wounds would qualify. '
       + cases[active].wound + ' has ' + counts[active] + ' qualifying ' + visit + '.';
   }
 
