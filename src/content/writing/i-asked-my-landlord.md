@@ -26,9 +26,11 @@ The person across the hall has a different set of numbers in mind. She knows wha
 
 There’s a question I wish I’d asked him.
 
-*At today’s price, would you sell your place and rent it back from the buyer?*
+*If you could sell the place I’m renting for what they’re asking next door, would you take the money?*
 
-He might have laughed. Selling costs money, moving is annoying, and perhaps he had a mortgage he liked. I’d have learned more from those objections than I did from his opinion of Toronto real estate. Each one would have given my dad and me something specific to work out for ourselves.
+If he said yes, I’d want to know what he’d do with the money. If he said no, now we’d have something interesting to talk about. How could the same apartment be too expensive for me to buy and too cheap for him to sell?
+
+Maybe he had a mortgage he liked. Maybe he expected to collect rent for another twenty years. Either answer would have given my dad and me something specific to work out for ourselves.
 
 For instance, how long would either of us actually live there after graduation? I think we could have made a pretty good case for renting on the strength of that question alone.
 

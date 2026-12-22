@@ -35,7 +35,7 @@ const inquire = emailLink('Wound care evidence review', 'The research question I
       <div class="review-grid">
         <fieldset disabled id="criteria">
           <legend><span>02</span> What can you confirm?</legend>
-          <p>Start with the fictional registry or change the checks. Leave anything uncertain unchecked.</p>
+          <p>I’ve checked what the fictional registry records. Change the answers to try your own scenario. Leave unknowns unchecked.</p>
           {Object.entries(checks).map(([id, item]) => (
             <label class="criterion" hidden={!first.needs.includes(id)}>
               <input type="checkbox" name="confirmed" value={id} checked={example.includes(id)} />
@@ -107,7 +107,7 @@ const inquire = emailLink('Wound care evidence review', 'The research question I
   }
   form.querySelectorAll('fieldset').forEach(fieldset => fieldset.disabled = false);
   form.addEventListener('change', render);
-  form.addEventListener('reset', () => queueMicrotask(render));
+  form.addEventListener('reset', () => requestAnimationFrame(render));
   window.addEventListener('pageshow', render);
   render();
 </script>

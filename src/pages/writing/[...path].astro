@@ -1,5 +1,5 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { day, demoPath, emailLink, fullDate, reviewPath, site, studyPath, withBase } from '../../lib/site';
 import { assembleHistory, changesBetween } from '../../lib/versions.mjs';
@@ -42,7 +42,7 @@ const edits = previous ? changesBetween(previous, entry) : [];
 const versionURL = new URL(withBase(active), Astro.site).href;
 const prompt = data.question ?? 'Where did I lose you, or what would you add?';
 const feedback = emailLink('Re: ' + data.title + ' (v' + data.version + ')', versionURL + '\n\n' + prompt + '\n\n');
-const nextEntry = next ? await getCollection('writing', ({ id }) => id === next).then(rows => rows[0]) : null;
+const nextEntry = next ? await getEntry('writing', next) : null;
 ---
 
 <Base title={data.title + (pinned ? ' · Version ' + data.version : '') + ' · ' + site.name}

@@ -19,7 +19,7 @@ The more I thought about it, the more interested I became in a much smaller expe
 
 Give two assistants the same set of fictional clinic notes. Ask each of them to tell me which dressing a patient used at home. Some notes say exactly what happened. Others say what the clinic ordered and leave it at that.
 
-Both assistants can pay a reviewer to investigate a difficult case. One gets a fresh budget every morning. The other has to make its money last the year. Give both the same objective of getting as many cases right as possible over the year, and let them leave a question unanswered.
+Both assistants can pay a reviewer to investigate a difficult case. Give them the same total allowance. One gets a daily installment that expires at midnight. The other gets the whole sum in January and has to make it last the year. Give both the same objective of getting as many cases right as possible over the year, and let them leave a question unanswered.
 
 I’d expect the second assistant to get quite good at spotting cases where a review would be a waste of money. If the only record is an order, a second reader can confirm that it’s an order. I still don’t know what the patient used.
 

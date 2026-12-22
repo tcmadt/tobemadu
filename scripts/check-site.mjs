@@ -24,6 +24,33 @@ assert.ok(home.includes('https://possible-reality.com/'));
 assert.ok(home.includes('https://tcmadt.github.io/coin-history-research/'));
 assert.ok(!home.includes('Editorial pieces on LinkedIn'));
 assert.ok(pages.get('/writing/').includes('https://dyaspora.substack.com/p/what-bitcoin-taught-me-about-ai'));
+const draftIndex = pages.get('/writing/drafts/');
+const review = pages.get('/evidence-review/');
+assert.ok(review && review.includes('id="review"') && review.includes('id="consulting"'));
+assert.ok(home.includes(base + '/evidence-review/'));
+assert.ok(draftIndex?.includes('noindex'));
+assert.ok(pages.get('/writing/').includes('Compared to what?'));
+
+for (const [route, html] of pages) {
+  const match = /^\/writing\/([^/]+)\/versions\/(\d+)\/$/.exec(route);
+  if (!match) continue;
+  const [, slug, version] = match;
+  const latest = '/writing/' + slug + '/';
+  const current = pages.get(latest);
+  assert.ok(html.includes('noindex'), 'Pinned version needs noindex ' + route);
+  assert.ok(html.includes('href="' + base + latest + '"'), 'Missing return link ' + route);
+  assert.ok(current?.includes('href="' + base + route + '"'), 'Missing history link ' + route);
+  const mail = [...html.matchAll(/href="mailto:([^"]+)"/g)].map(m => decodeURIComponent(m[1]));
+  assert.ok(mail.some(href => href.includes(base + route)), 'Feedback is missing the edition URL ' + route);
+  if (current.includes('noindex')) {
+    assert.ok(draftIndex.includes('href="' + base + latest + '"'), 'Missing draft ' + latest);
+  }
+  if (Number(version) > 1) assert.ok(html.includes('Version history'));
+}
+const workflow = '/writing/rethinking-ai-assisted-analytics-workflows/';
+assert.ok(pages.get(workflow + 'versions/1/').includes('Rethinking AI-Assisted Analytics Workflows'));
+assert.ok(pages.get(workflow + 'versions/2/').includes('Compare versions 1 and 2'));
+
 for (const [path, html] of pages) {
   assert.equal(html.match(/<h1(?:\s|>)/g)?.length, 1, path + ' needs one page heading');
   assert.ok(html.includes('Tobé Madu'), 'Missing byline on ' + path);
