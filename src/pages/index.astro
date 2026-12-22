@@ -39,21 +39,21 @@ const projects = [
 <Base>
   <div class="wrap">
     <section class="hero">
-      <div>
+      <div class="identity">
         <p class="kicker">{site.location}</p>
         <h1>{site.name}</h1>
+      </div>
+      <img class="portrait" src={withBase('/tobe-madu.jpg')} alt="Tobé Madu" width="760" height="760" fetchpriority="high" />
+      <div class="bio">
         <p class="headline">{site.headline}</p>
-        <div class="bio">
-          <p>I’m a biomedical engineer turned data scientist. At Net Health, I led a five-person analytics team and studied how wounds heal in everyday care.</p>
-          <p>These days I’m interested in what AI can learn from a patient’s chart and what we should have recorded in the first place.</p>
-          <p>I also build consumer apps, research digital assets and write about the odd things that catch my attention.</p>
-        </div>
+        <p>I’m a biomedical engineer turned data scientist. At Net Health, I led a five-person analytics team and studied how wounds heal in everyday care.</p>
+        <p>These days I’m interested in what AI can learn from a patient’s chart and what we should have recorded in the first place.</p>
+        <p>I also build consumer apps, research digital assets and write about the odd things that catch my attention.</p>
         <ul class="links">
           <li><EmailCopy /></li>
           <li><a href={site.linkedin}>LinkedIn</a></li>
         </ul>
       </div>
-      <StudyFigure />
     </section>
 
     <section class="section" id="writing">
@@ -66,19 +66,22 @@ const projects = [
 
     <section class="section" id="projects">
       <h2>Projects</h2>
-      <ul class="reading-list">
-        {projects.map(project => (
-          <li>
-            <span class="meta">{project.type}</span>
-            <div>
-              <a class="item-link" href={project.url}>
-                {project.title}{project.url.startsWith('https:') && <span class="out" aria-hidden="true"> ↗</span>}
-              </a>
-              <p>{project.description}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div class="project-layout">
+        <ul class="reading-list">
+          {projects.map(project => (
+            <li>
+              <span class="meta">{project.type}</span>
+              <div>
+                <a class="item-link" href={project.url}>
+                  {project.title}{project.url.startsWith('https:') && <span class="out" aria-hidden="true"> ↗</span>}
+                </a>
+                <p>{project.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <StudyFigure />
+      </div>
     </section>
 
     <section class="section" id="publications">

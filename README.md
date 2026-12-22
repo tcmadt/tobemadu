@@ -1,48 +1,46 @@
-# Tobe Madu
+# Tobé Madu
 
-Personal site for [Tobe Madu](https://github.com/tcmadt). Editorial home base for analytics leadership, selected work, research, and notes.
+[Live site](https://tcmadt.github.io/tobemadu/) · [Ordered backlog](https://github.com/tcmadt/tobemadu/issues/5) · [Launch PR](https://github.com/tcmadt/tobemadu/pull/4)
+
+An Astro site for healthcare analytics, AI, digital assets and personal essays. Start with the first open issue on the roadmap. Reference the issue from its pull request and verify the deployed result.
 
 ## Local development
 
-```bash
-npm install
-npm run dev
-```
+Use Node 22 or later. Install the locked dependencies with `npm ci`. To start a background server use `npm run dev -- --background`. Manage it with `npm run dev -- status`, `npm run dev -- logs` and `npm run dev -- stop`.
 
-Production build:
-
-```bash
+```sh
+npm test
 npm run build
+SITE_URL=https://tcmadt.github.io BASE_PATH=/tobemadu npm run build
 npm run preview
 ```
 
-The static output is written to `dist/`.
+The production build writes to `dist/`. Its postbuild step runs the treatment tests and checks generated pages, links, assets and anchors. CI builds from the domain root. A push to main also builds with the project prefix and deploys to GitHub Pages.
 
-## Adding an essay
+## Publishing
 
-1. Create a Markdown file in `src/content/writing/`, for example `src/content/writing/my-essay.md`.
-2. Add frontmatter:
+Add a Markdown file in `src/content/writing/`. Keep its filename stable because it becomes the URL of a local article.
 
-```md
+```yaml
 ---
 title: Essay title
-description: One-sentence summary for the writing index.
+description: One sentence for the archive and link preview.
 date: 2026-12-22
 kind: essay
-featured: true
+topic: AI & Healthcare
 ---
-
-Write the essay in Markdown below the frontmatter.
 ```
 
-3. Internal pieces become pages at `/writing/<filename-without-extension>`.
-4. To list an off-site piece instead, add `externalUrl: https://example.com/piece` and leave the body empty.
+- Choose `essay`, `note` or `research`. Topics are `AI & Healthcare`, `Markets` and `Personal Essays`.
+- For an off-site piece, add `externalUrl` and leave the body empty. It will link directly from the archive.
+- Give a piece a unique positive `featuredOrder` to select it for the homepage. The first three ranked pieces appear. An unranked piece stays in the archive.
+- Maintain the bibliography in `src/lib/publications.ts`, project descriptions in `src/pages/index.astro` and shared links in `src/lib/site.ts`. Use `withBase` for site links and assets.
+- `public/tobe-madu.jpg` is the optimized site portrait. The source photograph is not stored here. To regenerate the social card, use `scripts/generate-brand-assets.py` with Pillow and the fonts listed in the script.
 
-`kind` can be `essay`, `note`, `research`, or `link`. Set `featured: false` to keep a piece on `/writing` without listing it on the homepage.
+## Treatment history example
 
-## Deploy
+The [interactive example](https://tcmadt.github.io/tobemadu/projects/treatment-history/) uses 18 fictional notes. The notes, fixed AI-assisted annotations and three counting rules live in `src/lib/treatments.mjs`. The page makes no inference calls and accepts no patient data. Tests cover the arithmetic and quotation spans. They do not estimate clinical accuracy.
 
-- **Vercel:** import the repo. Build command `npm run build`, output `dist`. Leave `BASE_PATH` unset so the site is served from `/`.
-- **GitHub Pages:** the workflow in `.github/workflows/pages.yml` builds with `BASE_PATH=/tobemadu` for a project site at `https://tcmadt.github.io/tobemadu/`. Enable Pages with GitHub Actions as the source. For a user site or custom domain, set `BASE_PATH=/` and `SITE_URL` to the public origin.
+## Deployment
 
-Brand images in `public/` can be regenerated with `python3 scripts/generate-brand-assets.py` (Pillow required).
+For a domain-root deployment, set `SITE_URL` to the public origin and leave `BASE_PATH` unset. For GitHub Pages use the values in `.github/workflows/pages.yml`. Confirm the publishing domain and HTTPS before switching the live URL.
