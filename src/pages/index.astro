@@ -5,7 +5,7 @@ import StudyFigure from '../components/StudyFigure.astro';
 import WritingList from '../components/WritingList.astro';
 import Base from '../layouts/Base.astro';
 import { publications } from '../lib/publications';
-import { demoPath, reviewPath, site, withBase } from '../lib/site';
+import { demoPath, clinicalDataPath, site, withBase } from '../lib/site';
 
 import overrides from '../home.json';
 const copy: Record<string, string> = overrides;
@@ -24,6 +24,12 @@ if (mapping) featured.unshift(mapping);
 const paper = writing.find(({ id }) => id === 'do-altcoins-outperform-bitcoin');
 if (!paper?.data.externalUrl) throw new Error('Missing interactive Bitcoin paper');
 const projects = [
+  {
+    type: 'Healthcare Analytics',
+    title: 'From clinical data to business decisions',
+    url: withBase(clinicalDataPath),
+    description: 'Explore four analyses of one fictional wound care EMR: clinical operations, commercial intelligence, real-world evidence and health economics.',
+  },
   {
     type: 'Simulation',
     title: 'Mapping Wound Healing',
@@ -48,12 +54,6 @@ const projects = [
     url: 'https://possible-reality.com/',
     description: 'Invite someone into a story built from the things you both share. I’m exploring whether a fictional experience can start a real conversation.',
   },
-  {
-    type: 'Assessment',
-    title: 'AI Evidence Readiness Assessment',
-    url: withBase(reviewPath),
-    description: 'Put three research questions to the same wound registry. See which questions the records can answer and what you’d need to collect next.',
-  },
 ];
 ---
 
@@ -71,6 +71,7 @@ const projects = [
         <p>{copy.paragraph2 || "These days I’m interested in what AI can learn from a patient’s chart and what we should have recorded in the first place."}</p>
         <p>{copy.paragraph3 || "I also build consumer apps and write about money, risk and the odd things that catch my attention."}</p>
         <ul class="links">
+          <li><a href={withBase(clinicalDataPath)}>Healthcare analytics demo</a></li>
           <li><EmailCopy /></li>
           <li><a href={site.linkedin}>LinkedIn</a></li>
         </ul>

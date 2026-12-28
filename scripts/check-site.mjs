@@ -11,7 +11,7 @@ const pages = new Map(files.map(file => [
 ]));
 const expected = [
   '/', '/writing/', '/writing/rethinking-ai-assisted-analytics-workflows/',
-  '/writing/ai-and-2222-diabetic-foot-ulcers/', '/projects/treatment-history/',
+  '/writing/ai-and-2222-diabetic-foot-ulcers/', '/projects/treatment-history/', '/projects/clinical-data/',
 ];
 for (const path of expected) assert.ok(pages.has(path), 'Missing page ' + path);
 const home = pages.get('/');
@@ -27,7 +27,13 @@ assert.ok(pages.get('/writing/').includes('https://dyaspora.substack.com/p/what-
 const draftIndex = pages.get('/writing/drafts/');
 const review = pages.get('/evidence-review/');
 assert.ok(review && review.includes('id="review"') && review.includes('id="consulting"'));
-assert.ok(home.includes(base + '/evidence-review/'));
+const healthcare = pages.get('/projects/clinical-data/');
+assert.ok(home.includes(base + '/projects/clinical-data/'));
+assert.ok(healthcare.includes(base + '/evidence-review/'));
+assert.ok(review.includes(base + '/projects/clinical-data/'));
+for (const id of ['clinical', 'sales', 'rwe', 'heor']) assert.ok(healthcare.includes('data-report="' + id + '"'));
+for (const id of ['facility', 'pathways', 'data', 'consulting']) assert.ok(healthcare.includes('id="' + id + '"'));
+assert.ok(healthcare.includes('Fictional data'));
 assert.ok(draftIndex?.includes('noindex'));
 assert.ok(pages.get('/writing/').includes('Compared to what?'));
 

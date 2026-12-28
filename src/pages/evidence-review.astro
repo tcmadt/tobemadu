@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { demoPath, emailLink, reviewPath, site, studyPath, withBase } from '../lib/site';
+import { clinicalDataPath, demoPath, emailLink, reviewPath, site, studyPath, withBase } from '../lib/site';
 import { assess, checks, example, questions } from '../lib/review.mjs';
 
 const first = questions[0];
@@ -16,6 +16,7 @@ const inquire = emailLink('Wound care evidence review', 'The research question I
       <h1>Can your data answer the question?</h1>
       <p class="deck">A wound care company is considering buying access to a registry. The seller wants to talk about how many records it has. I’d start with what we want to find out.</p>
       <div class="writing-links">
+        <a href={withBase(clinicalDataPath)}>Explore all four use cases</a>
         <a href="#example">Read the worked example</a>
         <a href="#consulting">Work with me →</a>
       </div>

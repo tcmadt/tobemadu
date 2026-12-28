@@ -32,6 +32,7 @@ export function formatDate(date: Date): string {
   }).format(date);
 }
 
+export const clinicalDataPath = '/projects/clinical-data/';
 export const reviewPath = '/evidence-review/';
 
 export const day = (date: Date) => date.toISOString().slice(0, 10);

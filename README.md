@@ -53,6 +53,10 @@ The command copies the committed Markdown to `src/content/versions/<slug>/<numbe
 
 The original workflow note comes from 59af149 and the first wound study essay comes from 566f48f. Their earlier Markdown is preserved as published, including the wording later corrected in the wound example.
 
+## Clinical data demo
+
+[From clinical data to business decisions](https://tcmadt.github.io/tobemadu/projects/clinical-data/) uses one deterministic fictional relational EMR (20 centers, 240 patients, 300 wounds). The four reports are calculated from shared records: distinct clinical visits and stale feeds; documented product applications and uncoded usage; descriptive 12-week closure by observed index exposure and missing follow-up; recorded wound-attributable direct costs among complete cases. No uploads, real patient data, inference calls or clinical recommendations. The schema, data generator and reports are in `src/lib/healthcare-demo.mjs`; `tests/healthcare-demo.test.mjs` covers grain, joins, denominators and every facility selection. The original evidence assessment remains a separate RWE deep dive.
+
 ## Evidence assessment
 
 The [review](https://tcmadt.github.io/tobemadu/evidence-review/) is a fictional planning exercise. Questions and dependencies live in `src/lib/review.mjs`. The checklist reports unconfirmed requirements, with permissions taking priority. The form has no upload or submission action. Its separate email link starts a conversation about a paid review.
